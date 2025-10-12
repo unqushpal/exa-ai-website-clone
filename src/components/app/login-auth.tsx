@@ -1,10 +1,96 @@
 "use client";
-import React from "react";
-import { useRouter } from "next/navigation";
+import React, { useState } from "react";
+import { useAuth } from "@/contexts/AuthContext";
+import { Button } from "@/components/ui/button";
+import { Input } from "@/components/ui/input";
+import { Label } from "@/components/ui/label";
+
+interface FormData {
+  name: string;
+  email: string;
+  password: string;
+}
+
+interface FormErrors {
+  name?: string;
+  email?: string;
+  password?: string;
+  general?: string;
+}
 
 export const LoginAuth: React.FC = () => {
-  const [tab, setTab] = React.useState<"login" | "signup">("login");
-  const router = useRouter();
+  const [tab, setTab] = useState<"login" | "signup">("login");
+  const [formData, setFormData] = useState<FormData>({
+    name: "",
+    email: "",
+    password: ""
+  });
+  const [errors, setErrors] = useState<FormErrors>({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { login, isLoading } = useAuth();
+
+  const validateForm = (): boolean => {
+    const newErrors: FormErrors = {};
+
+    // Email validation
+    if (!formData.email) {
+      newErrors.email = "Email is required";
+    } else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      newErrors.email = "Please enter a valid email address";
+    }
+
+    // Password validation
+    if (!formData.password) {
+      newErrors.password = "Password is required";
+    } else if (formData.password.length < 6) {
+      newErrors.password = "Password must be at least 6 characters";
+    }
+
+    // Name validation for signup
+    if (tab === "signup") {
+      if (!formData.name) {
+        newErrors.name = "Name is required";
+      } else if (formData.name.length < 2) {
+        newErrors.name = "Name must be at least 2 characters";
+      }
+    }
+
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  const handleInputChange = (field: keyof FormData, value: string) => {
+    setFormData(prev => ({ ...prev, [field]: value }));
+    // Clear error for this field when user starts typing
+    if (errors[field]) {
+      setErrors(prev => ({ ...prev, [field]: undefined }));
+    }
+  };
+
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    
+    if (!validateForm()) {
+      return;
+    }
+
+    setIsSubmitting(true);
+    setErrors({});
+
+    try {
+      await login(formData.email, formData.password, tab === "signup" ? formData.name : undefined);
+    } catch (error) {
+      setErrors({ general: "Authentication failed. Please try again." });
+    } finally {
+      setIsSubmitting(false);
+    }
+  };
+
+  const handleTabChange = (newTab: "login" | "signup") => {
+    setTab(newTab);
+    setErrors({});
+    setFormData({ name: "", email: "", password: "" });
+  };
 
   return (
     <div className="min-h-[calc(100dvh-0px)] flex items-center justify-center bg-white px-4">
@@ -13,107 +99,106 @@ export const LoginAuth: React.FC = () => {
           <div className="mb-3 h-10 w-10 rounded-md bg-[var(--color-primary)]" />
           <h2 className="text-xl font-semibold">LearnSphere</h2>
         </div>
+        
         <div className="mb-6 flex gap-6 border-b">
           <button
-            className={`pb-3 text-sm font-medium ${
+            className={`pb-3 text-sm font-medium transition-colors ${
               tab === "login"
                 ? "text-black border-b-2 border-[var(--color-primary)]"
-                : "text-[var(--color-light-gray)]"
+                : "text-[var(--color-light-gray)] hover:text-[var(--color-medium-gray)]"
             }`}
-            onClick={() => setTab("login")}
+            onClick={() => handleTabChange("login")}
+            type="button"
           >
             Login
           </button>
           <button
-            className={`pb-3 text-sm font-medium ${
+            className={`pb-3 text-sm font-medium transition-colors ${
               tab === "signup"
                 ? "text-black border-b-2 border-[var(--color-primary)]"
-                : "text-[var(--color-light-gray)]"
+                : "text-[var(--color-light-gray)] hover:text-[var(--color-medium-gray)]"
             }`}
-            onClick={() => setTab("signup")}
+            onClick={() => handleTabChange("signup")}
+            type="button"
           >
             Sign Up
           </button>
         </div>
 
-        {tab === "login" ? (
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.push("/dashboard");
-            }}
-          >
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Email</label>
-              <input
-                type="email"
-                className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                placeholder="you@example.com"
-                required
-              />
+        <form className="space-y-4" onSubmit={handleSubmit}>
+          {errors.general && (
+            <div className="p-3 text-sm text-red-600 bg-red-50 border border-red-200 rounded-md">
+              {errors.general}
             </div>
+          )}
+
+          {tab === "signup" && (
             <div className="space-y-2">
-              <label className="text-sm font-medium">Password</label>
-              <input
-                type="password"
-                autoComplete="off"
-                className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                placeholder="••••••••"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="mt-2 w-full rounded-md bg-[var(--color-primary)] px-4 py-2 font-semibold text-white transition hover:opacity-90"
-            >
-              Login
-            </button>
-          </form>
-        ) : (
-          <form
-            className="space-y-4"
-            onSubmit={(e) => {
-              e.preventDefault();
-              router.push("/dashboard");
-            }}
-          >
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Name</label>
-              <input
+              <Label htmlFor="name">Name</Label>
+              <Input
+                id="name"
                 type="text"
-                className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
+                value={formData.name}
+                onChange={(e) => handleInputChange("name", e.target.value)}
                 placeholder="Your name"
-                required
+                aria-invalid={!!errors.name}
+                disabled={isSubmitting || isLoading}
               />
+              {errors.name && (
+                <p className="text-sm text-red-600">{errors.name}</p>
+              )}
             </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Email</label>
-              <input
-                type="email"
-                className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                placeholder="you@example.com"
-                required
-              />
-            </div>
-            <div className="space-y-2">
-              <label className="text-sm font-medium">Password</label>
-              <input
-                type="password"
-                autoComplete="off"
-                className="w-full rounded-md border px-3 py-2 outline-none focus:ring-2 focus:ring-[var(--color-primary)]"
-                placeholder="Create a password"
-                required
-              />
-            </div>
-            <button
-              type="submit"
-              className="mt-2 w-full rounded-md bg-[var(--color-primary)] px-4 py-2 font-semibold text-white transition hover:opacity-90"
-            >
-              Create Account
-            </button>
-          </form>
-        )}
+          )}
+
+          <div className="space-y-2">
+            <Label htmlFor="email">Email</Label>
+            <Input
+              id="email"
+              type="email"
+              value={formData.email}
+              onChange={(e) => handleInputChange("email", e.target.value)}
+              placeholder="you@example.com"
+              aria-invalid={!!errors.email}
+              disabled={isSubmitting || isLoading}
+            />
+            {errors.email && (
+              <p className="text-sm text-red-600">{errors.email}</p>
+            )}
+          </div>
+
+          <div className="space-y-2">
+            <Label htmlFor="password">Password</Label>
+            <Input
+              id="password"
+              type="password"
+              value={formData.password}
+              onChange={(e) => handleInputChange("password", e.target.value)}
+              placeholder={tab === "login" ? "••••••••" : "Create a password"}
+              aria-invalid={!!errors.password}
+              disabled={isSubmitting || isLoading}
+              autoComplete={tab === "login" ? "current-password" : "new-password"}
+            />
+            {errors.password && (
+              <p className="text-sm text-red-600">{errors.password}</p>
+            )}
+          </div>
+
+          <Button
+            type="submit"
+            className="w-full"
+            disabled={isSubmitting || isLoading}
+            size="lg"
+          >
+            {isSubmitting || isLoading ? (
+              <>
+                <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white mr-2"></div>
+                {tab === "login" ? "Signing in..." : "Creating account..."}
+              </>
+            ) : (
+              tab === "login" ? "Login" : "Create Account"
+            )}
+          </Button>
+        </form>
       </div>
     </div>
   );

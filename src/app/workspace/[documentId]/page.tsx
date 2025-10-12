@@ -1,6 +1,11 @@
 import React from "react";
 import { Workspace } from "@/components/app/workspace";
+import { ProtectedRoute } from "@/components/auth/ProtectedRoute";
 
 export default function Page({ params }: { params: { documentId: string } }) {
-  return <Workspace docId={params.documentId} />;
+  return (
+    <ProtectedRoute>
+      <Workspace docId={params.documentId} />
+    </ProtectedRoute>
+  );
 }

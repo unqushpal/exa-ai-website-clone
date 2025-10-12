@@ -1,4 +1,5 @@
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Crimson+Text:wght@400;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Monaco&display=swap");
 
 @import "tailwindcss";
@@ -54,6 +55,7 @@
 
   /* Exa.ai Custom Fonts */
   --font-sans: "Inter", sans-serif;
+  --font-serif: "Crimson Text", "Georgia", "Times New Roman", serif;
   --font-mono: "Monaco", "Consolas", "Courier New", monospace;
 
   /* Shadcn/UI Radii */
@@ -104,6 +106,20 @@
 @layer utilities {
   body {
     font-family: var(--font-sans);
+  }
+  
+  .line-clamp-2 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+  
+  .line-clamp-3 {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
   }
 }
 
@@ -167,6 +183,7 @@
   h5,
   h6 {
     color: var(--color-black);
+    font-family: var(--font-serif);
     font-weight: 700;
     line-height: 1.1;
     letter-spacing: -0.02em;

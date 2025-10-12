@@ -12,25 +12,28 @@ import EnterpriseSection from '@/components/sections/enterprise';
 import Testimonials from '@/components/sections/testimonials';
 import CtaFinalSection from '@/components/sections/cta-final';
 import Footer from '@/components/sections/footer';
+import { HomeRedirect } from '@/components/auth/HomeRedirect';
 
 export default function HomePage() {
   return (
-    <div className="min-h-screen w-full bg-white">
-      <AnnouncementBar />
-      <Navigation />
-      <main className="w-full">
-        <HeroSection />
-        <TrustedBy />
-        <TaglineSection />
-        <ApiShowcase />
-        <BenchmarksSection />
-        <IndustryCarousel />
-        <FiltersSection />
-        <EnterpriseSection />
-        <Testimonials />
-        <CtaFinalSection />
-      </main>
-      <Footer />
-    </div>
+    <HomeRedirect>
+      <div className="min-h-screen w-full bg-white">
+        <AnnouncementBar />
+        <Navigation />
+        <main className="w-full">
+          <HeroSection />
+          <TrustedBy />
+          <TaglineSection />
+          <ApiShowcase />
+          <BenchmarksSection />
+          <IndustryCarousel />
+          <FiltersSection />
+          <EnterpriseSection />
+          <Testimonials />
+          <CtaFinalSection />
+        </main>
+        <Footer />
+      </div>
+    </HomeRedirect>
   );
 }
