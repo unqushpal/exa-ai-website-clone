@@ -99,7 +99,7 @@ const featureCards = [
 export default function ApiShowcase() {
   return (
     <section className="bg-[#F8F8F8] relative overflow-hidden py-24 sm:py-[100px]">
-      <div className="container mx-auto px-4 sm:px-6 lg:px-10 max-w-7xl relative">
+      <div className="container relative">
 
         <Image
           src="https://slelguoygbfzlpylpxfs.supabase.co/storage/v1/object/public/test-clones/ea28facb-45b9-4f19-adbf-ecf3d1c3b2d6-exa-ai/assets/images/next-296492-api-graphic-new.png?"
@@ -110,7 +110,7 @@ export default function ApiShowcase() {
         />
 
         <div className="relative z-10 max-w-2xl">
-          <h1 className="text-black font-bold text-[56px] leading-[1.1] -tracking-[0.03em]">
+          <h1 className="text-balance font-serif text-[clamp(2.6rem,3.2vw+1.2rem,4rem)] font-bold leading-[1.05] text-black">
             One API for all web data
           </h1>
           <p className="mt-4 text-[#666666] text-xl leading-7 max-w-md">

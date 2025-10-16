@@ -77,8 +77,8 @@ const BenchmarksSection = () => {
 
   return (
     <section className="bg-white py-[100px] font-sans text-black">
-      <div className="max-w-7xl mx-auto px-10">
-        <h2 className="text-[48px] font-bold leading-tight max-w-3xl">
+      <div className="container">
+        <h2 className="text-balance font-serif text-[clamp(2.5rem,2.9vw+1.2rem,3.75rem)] font-bold leading-tight max-w-3xl">
           Frontier search powered by our AI research lab
         </h2>
         <p className="mt-4 text-lg text-[#666666] max-w-2xl">

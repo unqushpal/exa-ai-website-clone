@@ -130,7 +130,7 @@ export default function Navigation() {
       {/* Mobile & Tablet Nav */}
       <div className="md:hidden">
         <nav className="w-full h-[var(--nav-height)]">
-          <div className="max-w-7xl mx-auto px-6 flex justify-between h-full items-center">
+          <div className="container flex h-full items-center justify-between">
             <Link href="/" aria-label="home page link">
               <ExaLogo />
             </Link>
@@ -205,7 +205,7 @@ export default function Navigation() {
       {/* Desktop Nav */}
       <div className="hidden md:block">
         <nav className="w-full h-[var(--nav-height)]">
-          <div className="max-w-7xl mx-auto pl-2 pr-6 flex justify-between h-full items-center">
+          <div className="container flex h-full items-center justify-between gap-6">
             <div className="flex items-center h-full">
               <Link href="/" className="pr-4 py-2" aria-label="home page link">
                 <ExaLogo />

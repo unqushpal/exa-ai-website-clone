@@ -30,7 +30,7 @@ const features: Feature[] = [
 ];
 
 const FeatureCard = ({ feature }: { feature: Feature }) => (
-  <div className="group flex h-full w-full max-w-[350px] flex-col items-center justify-start rounded-xl bg-white p-10 text-center shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1">
+  <div className="group flex h-full w-full flex-col items-center justify-start rounded-xl bg-white p-10 text-center shadow-[0_4px_24px_rgba(0,0,0,0.06)] transition-transform duration-300 hover:-translate-y-1">
     <div className="relative h-[120px] w-full">
       <Image
         src={feature.imageUrl}
@@ -51,9 +51,9 @@ const FeatureCard = ({ feature }: { feature: Feature }) => (
 
 const EnterpriseSection = () => {
   return (
-    <section className="bg-[#F7F7F7] py-[100px] px-4 md:px-10">
-      <div className="container mx-auto flex max-w-7xl flex-col items-center">
-        <h2 className="text-center text-[3.5rem] font-bold leading-none tracking-tight text-black">
+    <section className="bg-[#F7F7F7] py-[100px]">
+      <div className="container flex flex-col items-center">
+        <h2 className="text-balance text-center font-serif text-[clamp(2.5rem,3vw+1.5rem,3.75rem)] font-bold leading-tight text-black">
           Enterprise-ready
         </h2>
         <p className="mt-4 max-w-[800px] text-center text-lg leading-[1.6] text-[#666666]">

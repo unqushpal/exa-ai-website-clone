@@ -134,7 +134,7 @@ export const DashboardView: React.FC = () => {
     <div className="min-h-screen bg-white">
       <AppHeader onSearch={(q) => console.log("search:", q)} />
       
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+      <main className="container py-8">
         {/* Header Section with Upload Button */}
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
           <WelcomeHeader userName={user?.name || "User"} />
@@ -149,9 +149,9 @@ export const DashboardView: React.FC = () => {
           </button>
         </div>
         
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-          {/* Main Content Area - Left Side (2/3 width on large screens) */}
-          <div className="lg:col-span-2 space-y-8">
+        <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-10">
+          {/* Main Content Area - Left Side (wider column on large screens) */}
+          <div className="space-y-8">
             <ContinueLearningSection 
               featuredDocs={featuredDocs}
               onDocumentClick={(docId) => router.push(`/workspace/${docId}`)}
@@ -165,8 +165,8 @@ export const DashboardView: React.FC = () => {
             />
           </div>
 
-          {/* Right Sidebar (1/3 width on large screens) */}
-          <div className="lg:col-span-1 space-y-6">
+          {/* Right Sidebar */}
+          <div className="space-y-6">
             <QuickActions 
               onUploadClick={() => fileRef.current?.click()}
               onCreateFlashcardsClick={() => router.push('/notes')}
