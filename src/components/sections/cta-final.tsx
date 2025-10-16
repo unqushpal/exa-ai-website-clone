@@ -3,7 +3,7 @@ import React from 'react';
 const CtaFinalSection = () => {
   return (
     <section className="bg-white font-sans">
-      <div className="container mx-auto flex flex-col items-center justify-center text-center px-6 pt-[120px] pb-[100px]">
+      <div className="container flex flex-col items-center justify-center text-center pt-[120px] pb-[100px]">
         {/*
           Placeholder for the "blue dot matrix icon/illustration".
           Created with a div and CSS to match the visual from the screenshot,
@@ -17,7 +17,7 @@ const CtaFinalSection = () => {
           }}
         />
 
-        <h2 className="font-bold text-black text-center text-[36px] md:text-[56px] leading-[1.2] max-w-[800px] mx-auto">
+        <h2 className="text-balance font-serif text-[clamp(2.4rem,2.8vw+1.2rem,3.8rem)] font-bold leading-tight text-black max-w-[800px] mx-auto">
           Give your AI the ability to search today
         </h2>
         

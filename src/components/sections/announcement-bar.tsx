@@ -3,10 +3,10 @@ import React from 'react';
 const AnnouncementBar = () => {
   return (
     <div className="w-full bg-primary font-sans text-white">
-      <div className="mx-auto flex h-auto min-h-[48px] max-w-7xl flex-col items-center justify-center gap-4 px-6 py-3 text-center sm:flex-row">
+      <div className="container flex min-h-[48px] flex-col items-center justify-center gap-4 py-3 text-center sm:flex-row sm:gap-6">
         <a
           href="https://exa.ai/blog/exa-api-2-0"
-          className="text-sm font-medium transition-opacity hover:opacity-90"
+          className="text-sm font-medium tracking-wide transition-opacity hover:opacity-90"
         >
           Announcing Exa 2.0: Fastest search API, highest quality search
         </a>

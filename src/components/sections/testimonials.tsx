@@ -119,10 +119,10 @@ const Testimonials = () => {
 
   return (
     <section className="w-full bg-[#FDFCF9] py-[100px] overflow-hidden">
-      <div className="container mx-auto max-w-7xl px-6">
+      <div className="container">
         <div className="flex flex-col md:flex-row justify-between items-start md:items-end mb-12">
           <div className="mb-8 md:mb-0">
-            <h2 className="text-[48px] font-bold text-black leading-none -tracking-[0.01em]">
+            <h2 className="text-balance font-serif text-[clamp(2.5rem,2.7vw+1.2rem,3.75rem)] font-bold leading-tight text-black">
               Trusted by world-class teams
             </h2>
             <Link

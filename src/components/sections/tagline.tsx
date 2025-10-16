@@ -61,8 +61,8 @@ const TaglineSection = () => {
 
   return (
     <section className="bg-gradient-to-b from-[#0033ff] to-[#001aff] py-20 md:py-[120px] text-white overflow-hidden font-sans">
-      <div className="container mx-auto px-6">
-        <h2 className="text-center font-semibold text-[32px] md:text-[48px] lg:text-[64px] leading-[1.2]">
+      <div className="container">
+        <h2 className="text-balance text-center font-serif text-[clamp(2.5rem,3vw+1.2rem,4rem)] font-semibold leading-[1.15]">
           <span 
             className={`block transition-opacity duration-500 ease-out ${isMounted ? "opacity-100" : "opacity-0"}`}
             style={{ transitionDelay: '0.2s' }}

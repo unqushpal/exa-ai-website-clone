@@ -143,11 +143,11 @@ const TrustedBy = () => {
   return (
     <section
       ref={sectionRef}
-      className={`bg-[#F9F9F9] px-10 py-20 transition-all duration-1000 ease-in-out ${
+      className={`bg-[#F9F9F9] py-20 transition-all duration-1000 ease-in-out ${
         isVisible ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
       }`}
     >
-      <div className="mx-auto max-w-7xl">
+      <div className="container">
         <h2 className="mb-8 text-left text-[12px] font-semibold uppercase tracking-[0.1em] text-[#999999]">
           TRUSTED BY
         </h2>

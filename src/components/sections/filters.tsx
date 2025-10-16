@@ -62,9 +62,9 @@ export default function FiltersSection() {
   return (
     <>
       <style>{scrollAnimationCSS}</style>
-      <section className="bg-white py-[100px] px-4 md:px-10 font-sans">
-        <div className="max-w-7xl mx-auto flex flex-col items-center">
-          <h2 className="text-[48px] leading-tight font-bold text-center text-black">Filters to search over your own subset of the web</h2>
+      <section className="bg-white py-[100px] font-sans">
+        <div className="container flex flex-col items-center">
+          <h2 className="text-balance font-serif text-[clamp(2.4rem,2.6vw+1.2rem,3.5rem)] font-bold leading-tight text-center text-black">Filters to search over your own subset of the web</h2>
           <p className="mt-4 text-lg text-medium-gray text-center max-w-[700px]">Easily filter by domain, location, semantic category, and more. Tailored search for your exact AI workflow.</p>
           
           <div className="mt-16 w-full flex flex-col md:flex-row gap-8">
