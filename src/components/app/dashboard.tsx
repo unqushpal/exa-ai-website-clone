@@ -131,23 +131,59 @@ export const DashboardView: React.FC = () => {
   const featuredDocs = docs.filter(doc => doc.progress > 0).slice(0, 3);
 
   return (
-    <div className="min-h-screen bg-white">
-      <AppHeader onSearch={(q) => console.log("search:", q)} />
-      
-      <main className="container py-8">
-        {/* Header Section with Upload Button */}
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between mb-8 gap-4">
-          <WelcomeHeader userName={user?.name || "User"} />
-          <button
+  <div className="min-h-screen bg-background dark:bg-slate-900">
+  <AppHeader />
+
+  {/* Hero Section */}
+  <section className="relative overflow-hidden bg-gradient-to-br from-primary/10 via-background to-accent/10 py-20">
+    <div className="container relative z-10">
+      <div className="mx-auto max-w-4xl text-center">
+        <h1 className="text-4xl font-bold tracking-tight text-foreground sm:text-6xl">
+          Welcome back, {user?.name || "User"}!
+        </h1>
+        <p className="mt-6 text-lg leading-8 text-muted-foreground">
+          Continue your learning journey with AI-powered study tools. Upload documents, generate flashcards, and track your progress.
+        </p>
+
+        {/* Prominent Upload Area */}
+        <div className="mt-10">
+          <div
             onClick={() => fileRef.current?.click()}
-            className="inline-flex items-center gap-2 bg-[#1A1A1A] text-white font-semibold py-3 px-6 rounded-lg transition-transform hover:scale-105 duration-200 ease-in-out"
+            className="mx-auto max-w-2xl cursor-pointer rounded-2xl border-2 border-dashed border-primary/50 bg-card/50 p-12 text-center shadow-lg backdrop-blur-sm transition-all hover:border-primary hover:bg-card/80 hover:shadow-xl"
           >
-            <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
-            </svg>
-            Upload PDF
-          </button>
+            <div className="mx-auto h-16 w-16 rounded-full bg-primary/10 p-4">
+              <svg className="h-8 w-8 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12" />
+              </svg>
+            </div>
+            <h3 className="mt-4 text-xl font-semibold text-foreground">Upload Your Study Material</h3>
+            <p className="mt-2 text-muted-foreground">Drop PDF files here or click to browse. We'll help you learn smarter.</p>
+            <button className="mt-6 inline-flex items-center gap-2 rounded-lg bg-primary px-6 py-3 font-semibold text-primary-foreground shadow-sm transition-colors hover:bg-primary/90">
+              Choose Files
+            </button>
+          </div>
         </div>
+      </div>
+    </div>
+
+    {/* Background decoration */}
+    <div className="absolute inset-0 -z-10 overflow-hidden">
+      <div className="absolute left-[max(50%,25rem)] top-0 h-[64rem] w-[128rem] -translate-x-1/2 stroke-muted-foreground/20 [mask-image:radial-gradient(64rem_64rem_at_top,white,transparent)]">
+        <defs>
+          <pattern id="hero-pattern" width={200} height={200} x="50%" y={-1} patternUnits="userSpaceOnUse">
+            <path d="M.5 200V.5H200" fill="none" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" strokeWidth={0} fill="url(#hero-pattern)" />
+      </div>
+    </div>
+  </section>
+
+  <main className="container py-8">
+  {/* Welcome Header */}
+  <div className="mb-8">
+  <WelcomeHeader userName={user?.name || "User"} />
+  </div>
         
         <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.8fr)_minmax(0,1fr)] lg:gap-10">
           {/* Main Content Area - Left Side (wider column on large screens) */}

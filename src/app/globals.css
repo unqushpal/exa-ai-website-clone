@@ -40,17 +40,52 @@
   --color-sidebar-border: #d4d4d8;
   --color-sidebar-ring: #3b82f6;
 
-  /* Exa.ai Custom Colors */
-  --color-primary-blue: #0033ff;
-  --color-deep-blue: #001aff;
-  --color-light-blue: #5dbbff;
-  --color-black: #000000;
-  --color-dark-gray: #333333;
-  --color-medium-gray: #666666;
-  --color-light-gray: #999999;
-  --color-off-white: #f5f5f5;
-  --color-white: #ffffff;
-  --color-code-background: #1e1e1e;
+  /* Exa.ai Custom Colors - From Landing Page */
+  --color-primary: #0033ff;
+  --color-primary-dark: #001aff;
+  --color-primary-light: #5dbbff;
+  --color-secondary: #0a0d1c;
+  --color-accent: #f3f6ff;
+  --color-background: #ffffff;
+  --color-surface: #ffffff;
+  --color-surface-elevated: #ffffff;
+  --color-border: #e5e5e5;
+  --color-border-focused: #0033ff;
+  --color-text-primary: #0f172a;
+  --color-text-secondary: #64748b;
+  --color-text-tertiary: #94a3b8;
+  --color-text-inverse: #ffffff;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #3b82f6;
+  
+  /* LearnSphere macOS-Inspired Colors */
+  --color-primary: #007AFF;
+  --color-primary-hover: #0051D5;
+  --color-background: #FFFFFF;
+  --color-secondary-bg: #F5F5F7;
+  --color-tertiary-bg: #FAFAFA;
+  --color-sidebar-bg: #FBFBFB;
+  --color-border: #D1D1D6;
+  --color-divider: #E5E5EA;
+  --color-text-primary: #1D1D1F;
+  --color-text-secondary: #86868B;
+  --color-text-tertiary: #C7C7CC;
+  --color-success: #34C759;
+  --color-warning: #FF9500;
+  --color-error: #FF3B30;
+  --color-pdf-bg: #F5F5F5;
+  --color-pdf-container: #FFFFFF;
+  --color-highlight-yellow: #FFEC99;
+  --color-highlight-green: #A6F4C5;
+  --color-highlight-blue: #B4D8FD;
+  --color-highlight-pink: #FFB8D2;
+  --color-shadow-sm: 0 1px 2px rgba(0,0,0,0.06), 0 1px 3px rgba(0,0,0,0.04);
+  --color-shadow-md: 0 2px 8px rgba(0,0,0,0.08), 0 1px 4px rgba(0,0,0,0.04);
+  --color-shadow-lg: 0 8px 16px rgba(0,0,0,0.08), 0 2px 6px rgba(0,0,0,0.04);
+  --color-card-shadow: 0 0 0 1px rgba(0,0,0,0.04), 0 2px 4px rgba(0,0,0,0.06);
+  --color-focus-ring: 0 0 0 4px rgba(0, 122, 255, 0.1);
 
   /* Exa.ai Custom Fonts */
   --font-sans: "Space Grotesk", "Inter", "Helvetica Neue", sans-serif;
@@ -124,42 +159,42 @@
 
 @layer base {
   :root {
-    /* Shadcn/UI Colors */
-    --background: var(--color-background);
-    --foreground: var(--color-foreground);
-    --card: var(--color-card);
-    --card-foreground: var(--color-card-foreground);
-    --popover: var(--color-popover);
-    --popover-foreground: var(--color-popover-foreground);
-    --primary: var(--color-primary);
-    --primary-foreground: var(--color-primary-foreground);
-    --secondary: var(--color-secondary);
-    --secondary-foreground: var(--color-secondary-foreground);
-    --muted: var(--color-muted);
-    --muted-foreground: var(--color-muted-foreground);
-    --accent: var(--color-accent);
-    --accent-foreground: var(--color-accent-foreground);
-    --destructive: var(--color-destructive);
-    --destructive-foreground: var(--color-destructive-foreground);
-    --border: var(--color-border);
-    --input: var(--color-input);
-    --ring: var(--color-ring);
-    --chart-1: var(--color-chart-1);
-    --chart-2: var(--color-chart-2);
-    --chart-3: var(--color-chart-3);
-    --chart-4: var(--color-chart-4);
-    --chart-5: var(--color-chart-5);
-    --sidebar-background: var(--color-sidebar);
-    --sidebar-foreground: var(--color-sidebar-foreground);
-    --sidebar-primary: var(--color-sidebar-primary);
-    --sidebar-primary-foreground: var(--color-sidebar-primary-foreground);
-    --sidebar-accent: var(--color-sidebar-accent);
-    --sidebar-accent-foreground: var(--color-sidebar-accent-foreground);
-    --sidebar-border: var(--color-sidebar-border);
-    --sidebar-ring: var(--color-sidebar-ring);
+    /* Light Theme - LearnSphere Design System */
+    --background: #ffffff;
+    --foreground: #0f172a;
+    --card: #ffffff;
+    --card-foreground: #0f172a;
+    --popover: #ffffff;
+    --popover-foreground: #0f172a;
+    --primary: #007aff;
+    --primary-foreground: #ffffff;
+    --secondary: #f1f5f9;
+    --secondary-foreground: #0f172a;
+    --muted: #f8fafc;
+    --muted-foreground: #64748b;
+    --accent: #f1f5f9;
+    --accent-foreground: #0f172a;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #e2e8f0;
+    --input: #e2e8f0;
+    --ring: #007aff;
+    --chart-1: #007aff;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #3b82f6;
+    --chart-5: #ef4444;
+    --sidebar-background: #fafbfc;
+    --sidebar-foreground: #0f172a;
+    --sidebar-primary: #007aff;
+    --sidebar-primary-foreground: #ffffff;
+    --sidebar-accent: #f1f5f9;
+    --sidebar-accent-foreground: #0f172a;
+    --sidebar-border: #e2e8f0;
+    --sidebar-ring: #007aff;
 
     /* Exa.ai Custom Radii */
-    --radius: 0.5rem; /* Default for Shadcn components */
+    --radius: 0.5rem;
     --radius-sm: 4px;
     --radius-md: 8px;
     --radius-lg: 12px;
@@ -167,10 +202,46 @@
     --radius-2xl: 24px;
   }
 
+  .dark {
+    /* Dark Theme - LearnSphere Design System */
+    --background: #0f172a;
+    --foreground: #f8fafc;
+    --card: #1e293b;
+    --card-foreground: #f8fafc;
+    --popover: #1e293b;
+    --popover-foreground: #f8fafc;
+    --primary: #3b82f6;
+    --primary-foreground: #0f172a;
+    --secondary: #334155;
+    --secondary-foreground: #f8fafc;
+    --muted: #1e293b;
+    --muted-foreground: #94a3b8;
+    --accent: #334155;
+    --accent-foreground: #f8fafc;
+    --destructive: #ef4444;
+    --destructive-foreground: #ffffff;
+    --border: #334155;
+    --input: #334155;
+    --ring: #3b82f6;
+    --chart-1: #3b82f6;
+    --chart-2: #10b981;
+    --chart-3: #f59e0b;
+    --chart-4: #06b6d4;
+    --chart-5: #ef4444;
+    --sidebar-background: #0f172a;
+    --sidebar-foreground: #f8fafc;
+    --sidebar-primary: #3b82f6;
+    --sidebar-primary-foreground: #0f172a;
+    --sidebar-accent: #1e293b;
+    --sidebar-accent-foreground: #f8fafc;
+    --sidebar-border: #334155;
+    --sidebar-ring: #3b82f6;
+  }
+
   body {
-    background-color: var(--color-white);
-    color: #111827;
-    font-family: var(--font-sans);
+    background-color: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-mono);
     font-size: 16px;
     line-height: 1.65;
     -webkit-font-smoothing: antialiased;

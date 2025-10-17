@@ -57,3 +57,7 @@ function Button({
 }
 
 export { Button, buttonVariants }
+
+// Temporary wrapper: re-export KiboButton for a modern look (migrated)
+import KiboButton from "../kibo-ui/button";
+export default KiboButton;

@@ -1,6 +1,7 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import KiboNavigation from "../kibo-ui/navigation";
 
 const navItems = [
   { href: "/", label: "Gallery" },
@@ -54,3 +55,6 @@ export function Navigation() {
     </nav>
   );
 } 
+
+// Preserve existing named export, but provide a default Kibo navigation to modernize the site.
+export default KiboNavigation;

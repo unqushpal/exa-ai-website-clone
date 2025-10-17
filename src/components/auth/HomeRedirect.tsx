@@ -12,11 +12,12 @@ export function HomeRedirect({ children }: HomeRedirectProps) {
   const { isAuthenticated, isLoading } = useAuth();
   const router = useRouter();
 
-  useEffect(() => {
-    if (!isLoading && isAuthenticated) {
-      router.push('/dashboard');
-    }
-  }, [isAuthenticated, isLoading, router]);
+  // Temporarily disabled redirect for development - uncomment to enable
+  // useEffect(() => {
+  //   if (!isLoading && isAuthenticated) {
+  //     router.push('/dashboard');
+  //   }
+  // }, [isAuthenticated, isLoading, router]);
 
   // Show loading spinner while checking authentication
   if (isLoading) {

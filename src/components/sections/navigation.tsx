@@ -52,30 +52,30 @@ const NAV_GROUPS = [
   {
     trigger: "Products",
     items: [
-      { href: "/exa-api", label: "API", icon: <Unplug className="w-5 h-5 text-gray-500" /> },
-      { href: "https://websets.exa.ai/websets", label: "Websets", icon: <Grid3x3 className="w-5 h-5 text-gray-500" />, isExternal: true },
-      { href: "/search", label: "Search", icon: <Search className="w-5 h-5 text-gray-500" /> },
+    { href: "/exa-api", label: "API", icon: <Unplug className="w-5 h-5 text-muted-foreground" /> },
+    { href: "https://websets.exa.ai/websets", label: "Websets", icon: <Grid3x3 className="w-5 h-5 text-muted-foreground" />, isExternal: true },
+    { href: "/search", label: "Search", icon: <Search className="w-5 h-5 text-muted-foreground" /> },
     ],
   },
   {
     trigger: "Company",
     items: [
-      { href: "/about", label: "About", icon: <Rocket className="w-5 h-5 text-gray-500" /> },
-      { href: "/careers", label: "Careers", badge: "We're hiring", icon: <Users className="w-5 h-5 text-gray-500" /> },
-      { href: "/blog", label: "Blog", icon: <BookOpenText className="w-5 h-5 text-gray-500" /> },
-      { href: "/team", label: "Team", icon: <Users className="w-5 h-5 text-gray-500" /> },
-      { href: "/contact", label: "Contact", icon: null },
+    { href: "/about", label: "About", icon: <Rocket className="w-5 h-5 text-muted-foreground" /> },
+    { href: "/careers", label: "Careers", badge: "We're hiring", icon: <Users className="w-5 h-5 text-muted-foreground" /> },
+    { href: "/blog", label: "Blog", icon: <BookOpenText className="w-5 h-5 text-muted-foreground" /> },
+    { href: "/team", label: "Team", icon: <Users className="w-5 h-5 text-muted-foreground" /> },
+    { href: "/contact", label: "Contact", icon: null },
     ],
   },
   {
     trigger: "Developers",
     items: [
-      { href: "https://dashboard.exa.ai/", label: "API Dashboard", icon: <Code className="w-5 h-5 text-gray-500" />, isExternal: true },
-      { href: "/demos", label: "Demos", icon: <Blocks className="w-5 h-5 text-gray-500" /> },
-      { href: "https://docs.exa.ai/", label: "Docs", icon: <BookOpenText className="w-5 h-5 text-gray-500" />, isExternal: true },
-      { href: "https://github.com/exa-labs", label: "GitHub", icon: <GitHubIcon className="w-5 h-5 text-gray-500" />, isExternal: true },
-      { href: "https://status.exa.ai/", label: "API Status", icon: <Activity className="w-5 h-5 text-gray-500" />, isExternal: true },
-      { href: "https://docs.exa.ai/reference/faqs", label: "FAQ", icon: <CircleHelp className="w-5 h-5 text-gray-500" />, isExternal: true },
+    { href: "https://dashboard.exa.ai/", label: "API Dashboard", icon: <Code className="w-5 h-5 text-muted-foreground" />, isExternal: true },
+    { href: "/demos", label: "Demos", icon: <Blocks className="w-5 h-5 text-muted-foreground" /> },
+    { href: "https://docs.exa.ai/", label: "Docs", icon: <BookOpenText className="w-5 h-5 text-muted-foreground" />, isExternal: true },
+    { href: "https://github.com/exa-labs", label: "GitHub", icon: <GitHubIcon className="w-5 h-5 text-muted-foreground" />, isExternal: true },
+    { href: "https://status.exa.ai/", label: "API Status", icon: <Activity className="w-5 h-5 text-muted-foreground" />, isExternal: true },
+    { href: "https://docs.exa.ai/reference/faqs", label: "FAQ", icon: <CircleHelp className="w-5 h-5 text-muted-foreground" />, isExternal: true },
     ],
   },
 ];
@@ -119,10 +119,10 @@ export default function Navigation() {
   
   return (
     <header
-      id="navbar"
-      className={`sticky top-0 left-0 w-full z-[101] transition-all duration-300 bg-white ${
-        isScrolled ? "border-b border-gray-200 shadow-sm" : "border-b border-transparent"
-      }`}
+    id="navbar"
+    className={`sticky top-0 left-0 w-full z-[101] transition-all duration-300 bg-background ${
+    isScrolled ? "border-b border-border shadow-sm" : "border-b border-transparent"
+    }`}
       style={{
         "--nav-height": "64px",
       } as React.CSSProperties}
@@ -135,18 +135,18 @@ export default function Navigation() {
               <ExaLogo />
             </Link>
             <button
-              onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-              className="p-1.5 rounded-lg hover:bg-gray-100 transition-colors"
-              aria-label="Toggle menu"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+            className="p-1.5 rounded-lg hover:bg-accent transition-colors"
+            aria-label="Toggle menu"
             >
-              <Menu className="w-5 h-5 text-gray-600" />
+            <Menu className="w-5 h-5 text-foreground" />
             </button>
           </div>
         </nav>
         {isMobileMenuOpen && (
-          <div className="fixed bg-white w-full h-[calc(100vh-64px)] left-0 z-[100] shadow-lg">
-            <div className="flex flex-col overflow-y-auto h-full">
-              <div className="px-6 py-4 border-b border-gray-200">
+        <div className="fixed bg-background w-full h-[calc(100vh-64px)] left-0 z-[100] shadow-lg">
+        <div className="flex flex-col overflow-y-auto h-full">
+        <div className="px-6 py-4 border-b border-border">
                 <div className="space-y-3">
                   <a href="https://dashboard.exa.ai" target="_blank" rel="noopener noreferrer" className="block w-full text-center px-4 py-2 bg-black text-white font-medium text-base hover:bg-gray-800 transition-colors rounded-[6px]">
                   API Dashboard
